@@ -34,6 +34,19 @@ namespace MVCCRUD.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var employee = await _dbcontext.Employees.FindAsync(id);
+            if (employee is not null)
+            {
+                _dbcontext.Employees.Remove(employee);
+                await _dbcontext.SaveChangesAsync();
+            }
+            return RedirectToAction("List", "Employees");
+        }
+
+
+        [HttpGet]
         public async Task<IActionResult> List() 
         {
             var employees =  _dbcontext.Employees.ToList();
@@ -64,16 +77,16 @@ namespace MVCCRUD.Controllers
             return RedirectToAction("List","Employees");
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var employee = await _dbcontext.Employees.FindAsync(id);
-            if (employee is not null)
-            {
-                _dbcontext.Employees.Remove(employee);
-                await _dbcontext.SaveChangesAsync();
-            }
-            return RedirectToAction("List","Employees");
-        }
+        // [HttpGet]
+        // public async Task<IActionResult> Delete(int id)
+        // {
+        //     var employee = await _dbcontext.Employees.FindAsync(id);
+        //     if (employee is not null)
+        //     {
+        //         _dbcontext.Employees.Remove(employee);
+        //         await _dbcontext.SaveChangesAsync();
+        //     }
+        //     return RedirectToAction("List","Employees");
+        // }
     }
 }
